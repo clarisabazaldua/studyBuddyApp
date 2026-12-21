@@ -15,10 +15,7 @@ struct CourseCardView: View{
     var courseColor:Color
     var courseSymbol:String = "minus.forwardslash.plus"
     var formater = DateFormatter()
-    
-    
-    
-    init(courseName: String = "Calculus", courseTimeStart: Foundation::Date = Date.now, courseTimeEnd:Foundation::Date = Date.now + (2 * 3600), classroom: String = "3-302", courseColor: Color = .calculusRed, courseSymbol: String = "minus.forwardslash.plus", formater: DateFormatter = DateFormatter()) {
+    init(courseName: String = "Calculus", courseTimeStart: Foundation::Date = Date.now, courseTimeEnd:Foundation::Date = Date.now + (2 * 3600), classroom: String = "3-302", courseColor: Color = .peach, courseSymbol: String = "minus.forwardslash.plus", formater: DateFormatter = DateFormatter()) {
         self.courseName = courseName
         self.courseTimeStart = courseTimeStart
         self.courseTimeEnd = courseTimeEnd
@@ -37,17 +34,10 @@ struct CourseCardView: View{
                     
                     Text("\(courseTimeStart.formatted(date: .omitted, time:.shortened )) - \(courseTimeEnd.formatted(date: .omitted, time:.shortened ))").font(.detail).frame(maxWidth: .infinity, alignment: .leading)
                 }
-                
                 Spacer()
-                VStack{
-                    ZStack{
-                        Color.background
-                        Image(systemName: "arrow.up.right")
-                    }.frame(width: 44, height: 44).cornerRadius(14)
-                }
             }
-            Text(classroom).font(.ticket).frame(maxWidth: .infinity, alignment: .leading)
-        }.cardBorder(backgroundColor: Color.calculusRed)
+            Text("Classroom: \(classroom)").font(.ticket).frame(maxWidth: .infinity, alignment: .leading)
+        }.cardBorder(backgroundColor: Color.peach)
     }
 }
 

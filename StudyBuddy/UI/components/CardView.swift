@@ -23,7 +23,7 @@ struct CardView: ViewModifier {
     
     func body(content: Content) -> some View {
         content
-            .padding(20)
+            .padding(interiorPadding)
             .background(RoundedRectangle(cornerRadius: cornerRadius).fill(bColor).stroke(.black,lineWidth: lineWidth))
     }
 }
@@ -34,5 +34,5 @@ extension View {
 }
 
 #Preview {
-    Text("Hello").cardBorder(backgroundColor: Color.calculusRed)
+    Text("Hello").cardBorder(backgroundColor: Color.peach)
 }

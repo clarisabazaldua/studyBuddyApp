@@ -8,16 +8,15 @@
 import SwiftUI
 
 struct SymbolView: View {
-    var symbolName:String = "minus.forwardslash.plus"
-    init(symbolName: String) {
+    var symbolName:String 
+    var backgroundColor:Color
+    init(symbolName: String  = "minus.forwardslash.plus", backgroundColor: Color = Color.background) {
         self.symbolName = symbolName
+        self.backgroundColor = backgroundColor
     }
     
     var body: some View {
-        ZStack{
-            Color.background
-            Image(systemName: symbolName)
-        }.frame(width: 52, height: 52).cornerRadius(15)
+        Image(systemName: symbolName).frame(width: 52, height: 52).cardBorder(backgroundColor: backgroundColor, interiorPadding: 0)
     }
 }
 

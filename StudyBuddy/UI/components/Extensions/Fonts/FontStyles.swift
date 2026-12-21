@@ -33,25 +33,25 @@ extension Font{
 
 extension Font{
     static var detail: Font{
-        return Font.custom("SpaceGrotesk-Medium", size: 14)
+        return Font.custom("DMSans-Medium", size: 14)
     }
 }
 
 extension Font{
     static var action: Font{
-        return Font.custom("SpaceGrotesk-Bold", size: 15)
+        return Font.custom("DMSans-Bold", size: 15)
     }
 }
 
 extension Font{
     static var ticket: Font{
-        return Font.custom("SpaceGrotesk-Bold", size: 12)
+        return Font.custom("DMSans-Bold", size: 12)
     }
 }
 
 extension Font{
     static var tabs: Font{
-        return Font.custom("SpaceGrotesk-Medium", size: 11)
+        return Font.custom("DMSans-Medium", size: 11)
     }
 }
 

@@ -49,21 +49,28 @@ struct ContentView: View {
             Text("Select an item")
         }
          */
+        @State var selectedTab = 0
         
-        TabView(){
+        TabView(selection: $selectedTab){
             NavigationView{
-                HomePageView()
+                HomePageView().toolbar{
+                    ToolbarItem(placement:.topBarLeading){
+                        Image(systemName: "line.3.horizontal")
+                    }.sharedBackgroundVisibility(.hidden)
+                    ToolbarItem(placement:.topBarTrailing){
+                        Text("StudyBuddy").font(.custom("SpaceGrotesk-Bold", size: 23))
+                    }.sharedBackgroundVisibility(.hidden)
+                }.navigationBarTitleDisplayMode(.inline)
             }.tabItem{
                 Image(systemName: "house").renderingMode(.template)
-                Text("Home")
-            }
+                Text("Home").font(.tabs)
+            }.tag(0)
             
             Text("Coming soon").tabItem{
                 Image(systemName: "calendar").renderingMode(.template)
-                Text("Schedule")
-
+                Text("Schedule").font(.tabs)
             }
-        }
+        }.backgroundStyle(.surface)
     }
 
     private func addItem() {
