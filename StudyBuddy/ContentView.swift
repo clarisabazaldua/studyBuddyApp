@@ -11,8 +11,19 @@ import SwiftData
 struct ContentView: View {
     @Environment(\.modelContext) private var modelContext
     @Query private var items: [Item]
+    
+    init(){
+        for fontFamily in UIFont.familyNames{
+            print("\(fontFamily)")
+            for font in UIFont.fontNames(forFamilyName: fontFamily){
+                print("--\(font)")
+            }
+        }
+    }
 
     var body: some View {
+        
+        /*
         NavigationSplitView {
             List {
                 ForEach(items) { item in
@@ -36,6 +47,22 @@ struct ContentView: View {
             }
         } detail: {
             Text("Select an item")
+        }
+         */
+        
+        TabView(){
+            NavigationView{
+                HomePageView()
+            }.tabItem{
+                Image(systemName: "house").renderingMode(.template)
+                Text("Home")
+            }
+            
+            Text("Coming soon").tabItem{
+                Image(systemName: "calendar").renderingMode(.template)
+                Text("Schedule")
+
+            }
         }
     }
 

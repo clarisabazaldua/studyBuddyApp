@@ -11,8 +11,21 @@
     ],
   },
   "files": [
-    { "kind": "folder", "path": "StudyBuddy", "target-membership": [ "StudyBuddy" ] },
     {
+      "kind": "folder",
+      "path": "StudyBuddy",
+      "target-membership": [
+        "StudyBuddy",
+      ],
+      "membership-exceptions": [
+        {
+          "target": "StudyBuddy",
+          "exclusions": [
+            "Info.plist",
+          ],
+        },
+      ],
+    }, {
       "kind": "group",
       "name": "Products",
       "children": [
@@ -39,6 +52,7 @@
         "DEVELOPMENT_TEAM": "8BWST7ULF7",
         "ENABLE_PREVIEWS": "YES",
         "GENERATE_INFOPLIST_FILE": "YES",
+        "INFOPLIST_FILE": "StudyBuddy/Info.plist",
         "INFOPLIST_KEY_UIApplicationSceneManifest_Generation": "YES",
         "INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents": "YES",
         "INFOPLIST_KEY_UILaunchScreen_Generation": "YES",

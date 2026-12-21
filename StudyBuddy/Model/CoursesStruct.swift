@@ -11,7 +11,7 @@ struct Course: Identifiable,Hashable{
     let id = UUID()
     let name:String
     var location:String
-    var courseTasks:Set<Task>
+    var courseTasks:Set<CourseTask>
     let courseSchedule:Set<DateInterval> // To be defined correctly
     let color:String
     let symbol:String
