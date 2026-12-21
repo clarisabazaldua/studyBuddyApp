@@ -18,7 +18,7 @@ struct Course: Identifiable,Hashable{
     
 }
 
-struct Task: Identifiable, Hashable{
+struct CourseTask: Identifiable, Hashable{
     let id = UUID()
     let name:String
     var description:String
