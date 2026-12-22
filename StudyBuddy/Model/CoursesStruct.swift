@@ -16,7 +16,18 @@ class Course: Identifiable{
     let courseSchedule:Set<DateInterval> // To be defined correctly
     let color:Color
     let symbol:String
+    
+    /*
     init(name: String, location: String, courseTasks: Set<CourseTask>, courseSchedule: Set<DateInterval>, color: Color, symbol: String) {
+        self.name = name
+        self.location = location
+        self.courseTasks = courseTasks
+        self.courseSchedule = courseSchedule
+        self.color = color
+        self.symbol = symbol
+    }
+     */
+    init(name: String , location: String, courseTasks: Set<CourseTask> = Set<CourseTask>(), courseSchedule: Set<DateInterval>, color: Color, symbol: String) {
         self.name = name
         self.location = location
         self.courseTasks = courseTasks

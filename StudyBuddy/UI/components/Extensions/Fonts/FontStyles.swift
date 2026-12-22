@@ -26,7 +26,7 @@ extension Font{
 }
 
 extension Font{
-    static var body: Font{
+    static var bodyStudyBuddy: Font{
         return Font.custom("DMSans-Regular", size: 16)
     }
 }
