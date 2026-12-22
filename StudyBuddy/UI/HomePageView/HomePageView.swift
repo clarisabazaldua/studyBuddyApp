@@ -17,11 +17,11 @@ struct HomePageBody: View {
                 VStack{
                     Text("DOM · 20 DIC").font(.action).frame(maxWidth: .infinity, alignment: .leading)
                     Text("Welcome Back!").frame(maxWidth: .infinity, alignment: .leading).font(.custom("SpaceGrotesk-Bold", size: 39)).bold()
-                }.cardBorder(backgroundColor: Color.accent).padding([.leading,.trailing],20)
+                }.cardBorder(backgroundColor: Color.actionPrimary).padding([.leading,.trailing],20)
                 
                 // Upcoming Class Section
                 Text("Upcoming Class").font(.sectionTitle).frame(maxWidth: .infinity, alignment: .leading).padding([.leading,.trailing],20)
-                CourseCardView(courseName: upcomingCourse.name, classroom: upcomingCourse.location, courseColor: upcomingCourse.color, courseSymbol: "minus.forwardslash.plus").padding([.leading, .trailing],20)
+                CourseCardView(course: sampleCourses[0]).padding([.leading, .trailing],20)
                 
                 // Upcoming Tasks Section
                 Text("Upcoming Tasks").font(.sectionTitle).frame(maxWidth: .infinity, alignment: .leading).padding([.leading,.trailing],20)

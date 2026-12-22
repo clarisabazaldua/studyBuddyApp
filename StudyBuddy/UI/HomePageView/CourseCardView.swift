@@ -8,39 +8,45 @@
 import SwiftUI
 
 struct CourseCardView: View{
-    var courseName:String
-    var courseTimeStart = Date.now
-    var courseTimeEnd = Date.now + (2 * 3600)
-    var classroom:String
-    var courseColor:Color
-    var courseSymbol:String = "minus.forwardslash.plus"
-    var formater = DateFormatter()
-    init(courseName: String = "Calculus", courseTimeStart: Foundation::Date = Date.now, courseTimeEnd:Foundation::Date = Date.now + (2 * 3600), classroom: String = "3-302", courseColor: Color = .peach, courseSymbol: String = "minus.forwardslash.plus", formater: DateFormatter = DateFormatter()) {
-        self.courseName = courseName
-        self.courseTimeStart = courseTimeStart
-        self.courseTimeEnd = courseTimeEnd
-        self.classroom = classroom
-        self.courseColor = courseColor
-        self.courseSymbol = courseSymbol
-        self.formater = formater
+    let course:Course
+    var infoButtonActivated:Bool
+
+    init(course: Course, infoButtonActivated: Bool = false) {
+        self.course = course
+        self.infoButtonActivated = infoButtonActivated
     }
     
     var body: some View {
-        VStack{
-            HStack{
-                SymbolView(symbolName: courseSymbol)
-                VStack{
-                    Text(courseName).font(.sectionTitle).frame(maxWidth: .infinity,alignment: .leading)
-                    
-                    Text("\(courseTimeStart.formatted(date: .omitted, time:.shortened )) - \(courseTimeEnd.formatted(date: .omitted, time:.shortened ))").font(.detail).frame(maxWidth: .infinity, alignment: .leading)
+        let courseName = course.name
+        let courseTimeStart = Date()
+        let courseTimeEnd = Date()
+        let classroom = course.location
+        let courseColor = course.color
+        let courseSymbol = course.symbol
+        HStack{
+            VStack{
+                HStack{
+                    SymbolView(symbolName: courseSymbol)
+                    VStack{
+                        Text(courseName).font(.sectionTitle).frame(maxWidth: .infinity,alignment: .leading)
+                        
+                        Text("\(courseTimeStart.formatted(date: .omitted, time:.shortened )) - \(courseTimeEnd.formatted(date: .omitted, time:.shortened ))").font(.detail).frame(maxWidth: .infinity, alignment: .leading)
+                    }
+                    Spacer()
                 }
-                Spacer()
+                Text("Classroom: \(classroom)").font(.ticket).frame(maxWidth: .infinity, alignment: .leading)
             }
-            Text("Classroom: \(classroom)").font(.ticket).frame(maxWidth: .infinity, alignment: .leading)
-        }.cardBorder(backgroundColor: Color.peach)
+            if infoButtonActivated{
+                VStack{
+                    Image(systemName: "chevron.right")
+                }
+            }
+        }.cardBorder(backgroundColor: courseColor)
+        
+        
     }
 }
 
 #Preview {
-    CourseCardView()
+    CourseCardView(course:sampleCourses[0])
 }
