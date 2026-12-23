@@ -11,7 +11,7 @@ struct CoursesMainPageView: View {
     var body: some View {
         ZStack{
             Color.background.ignoresSafeArea()
-            NavigationStack{
+          
                 ScrollView{
                     Text("My Courses").font(.greeting).frame(maxWidth: .infinity, alignment: .leading).padding([.leading],20)
                     NavigationLink(destination: CreateNewCourseView()){
@@ -29,7 +29,7 @@ struct CoursesMainPageView: View {
                     Spacer()
                 }
                 
-            }
+            
         }
         
     }
